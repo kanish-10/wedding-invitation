@@ -13,6 +13,32 @@ export function generateStaticParams() {
   return INVITE_SLUGS.map((slug) => ({ slug }));
 }
 
+const SHARE_METADATA: Record<
+  InviteSlug,
+  { title: string; description: string }
+> = {
+  wedding: {
+    title: `${COUPLE.displayTitle} — Wedding Invitation`,
+    description:
+      "With the blessings of our families, we joyfully invite you to celebrate our wedding on 24 January 2027 in Mumbai.",
+  },
+  celebrations: {
+    title: `${COUPLE.displayTitle} — Wedding Invitation`,
+    description:
+      "With the blessings of our families, we joyfully invite you to celebrate our Haldi, Sangeet & Wedding on 23–24 January 2027 in Mumbai.",
+  },
+  all: {
+    title: `${COUPLE.displayTitle} — Wedding Invitation`,
+    description:
+      "With the blessings of our families, we joyfully invite you to celebrate with us from 23–27 January 2027 in Mumbai & Kolkata.",
+  },
+  reception: {
+    title: `${COUPLE.displayTitle} — Reception Invitation`,
+    description:
+      "With the blessings of our families, we joyfully invite you to celebrate our Wedding Reception on 27 January 2027 in Kolkata.",
+  },
+};
+
 export async function generateMetadata({
   params,
 }: {
@@ -23,9 +49,27 @@ export async function generateMetadata({
   if (!invite) {
     return { title: "Invitation Not Found" };
   }
+  const meta = SHARE_METADATA[invite.slug];
   return {
-    title: `${COUPLE.displayTitle} — ${invite.label}`,
-    description: invite.description,
+    title: meta.title,
+    description: meta.description,
+    openGraph: {
+      title: meta.title,
+      description: meta.description,
+      type: "website",
+      images: [
+        {
+          url: "/scenes/1.webp",
+          alt: COUPLE.displayTitle,
+        },
+      ],
+    },
+    twitter: {
+      card: "summary_large_image",
+      title: meta.title,
+      description: meta.description,
+      images: ["/scenes/1.webp"],
+    },
   };
 }
 
