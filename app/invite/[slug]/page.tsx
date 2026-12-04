@@ -59,7 +59,9 @@ export async function generateMetadata({
       type: "website",
       images: [
         {
-          url: "/scenes/1.webp",
+          url: "/og-cover.jpg",
+          width: 675,
+          height: 1200,
           alt: COUPLE.displayTitle,
         },
       ],
@@ -68,7 +70,7 @@ export async function generateMetadata({
       card: "summary_large_image",
       title: meta.title,
       description: meta.description,
-      images: ["/scenes/1.webp"],
+      images: ["/og-cover.jpg"],
     },
   };
 }

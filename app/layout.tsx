@@ -14,7 +14,9 @@ export const metadata: Metadata = {
     type: "website",
     images: [
       {
-        url: "/scenes/1.webp",
+        url: "/og-cover.jpg",
+        width: 675,
+        height: 1200,
         alt: "Ruchi & Ritwik",
       },
     ],
@@ -23,7 +25,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: SHARE_TITLE,
     description: SHARE_DESCRIPTION,
-    images: ["/scenes/1.webp"],
+    images: ["/og-cover.jpg"],
   },
 };
 
