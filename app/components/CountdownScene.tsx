@@ -1,5 +1,7 @@
 "use client";
 
+import { useState } from "react";
+
 const COUPLE_PHOTOS = [
   {
     src: "/photos/couple-1.jpg",
@@ -24,6 +26,8 @@ const COUPLE_PHOTOS = [
 ];
 
 export function CountdownScene({ isActive }: { isActive: boolean }) {
+  const [isPaused, setIsPaused] = useState(false);
+
   return (
     <div className="countdown-scene-inner">
       {/* Subtle matte paper-grain texture */}
@@ -37,11 +41,17 @@ export function CountdownScene({ isActive }: { isActive: boolean }) {
         </h2>
       </header>
 
-      {/* Continuous Left-to-Right Polaroid Carousel */}
+      {/* Continuous Left-to-Right Polaroid Carousel (pauses while held/hovered, resumes on release) */}
       <div
-        className={`carousel-viewport ${isActive ? "is-running" : ""}`}
+        className={`carousel-viewport ${isActive ? "is-running" : ""} ${isPaused ? "is-paused" : ""}`}
         role="region"
         aria-label="Couple photo carousel"
+        onTouchStart={() => setIsPaused(true)}
+        onTouchEnd={() => setIsPaused(false)}
+        onTouchCancel={() => setIsPaused(false)}
+        onMouseDown={() => setIsPaused(true)}
+        onMouseUp={() => setIsPaused(false)}
+        onMouseLeave={() => setIsPaused(false)}
       >
         <div className="carousel-track">
           {/* First set */}

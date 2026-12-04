@@ -78,21 +78,7 @@ export function StoryInvite({ invite }: StoryInviteProps) {
     return () => observer.disconnect();
   }, [scenes.length]);
 
-  // Unlock audio on first user interaction anywhere on the page
-  useEffect(() => {
-    if (hasInteracted) return;
-
-    const unlock = () => setHasInteracted(true);
-    window.addEventListener("pointerdown", unlock, { once: true, passive: true });
-    window.addEventListener("keydown", unlock, { once: true });
-
-    return () => {
-      window.removeEventListener("pointerdown", unlock);
-      window.removeEventListener("keydown", unlock);
-    };
-  }, [hasInteracted]);
-
-  // Sync per-page audio track when activeScene or mute state changes
+  // Keep <audio> src synced and unlock playback synchronously on first trusted gesture
   useEffect(() => {
     const audio = audioRef.current;
     if (!audio) return;
@@ -112,11 +98,76 @@ export function StoryInvite({ invite }: StoryInviteProps) {
 
     audio.muted = isMuted;
     if (hasInteracted && !isMuted) {
-      audio.play().catch(() => setIsPlaying(false));
-    } else {
+      audio.play().catch(() => {
+        /* Wait for next trusted user gesture */
+      });
+    } else if (isMuted) {
       audio.pause();
     }
   }, [activeScene.audioSrc, hasInteracted, isMuted]);
+
+  // Attach gesture listeners until audio actually starts playing (works on iOS Safari & Android)
+  useEffect(() => {
+    if (hasInteracted && isPlaying) return;
+
+    const tryUnlock = (e: Event) => {
+      if (
+        (e.target as HTMLElement | null)?.closest(
+          ".hud-audio-btn, .music-wave-btn",
+        )
+      ) {
+        return;
+      }
+      const audio = audioRef.current;
+      const src = activeScene.audioSrc;
+      if (!audio || !src || isMuted) return;
+
+      if (audio.getAttribute("data-track-src") !== src) {
+        audio.src = src;
+        audio.setAttribute("data-track-src", src);
+        audio.load();
+      }
+
+      audio.muted = false;
+      const playPromise = audio.play();
+      if (playPromise && typeof playPromise.then === "function") {
+        playPromise
+          .then(() => {
+            setHasInteracted(true);
+            setIsPlaying(true);
+          })
+          .catch(() => {
+            // Keep listeners active until a trusted tap/click/touchend succeeds
+          });
+      } else {
+        setHasInteracted(true);
+      }
+    };
+
+    const events: Array<{
+      type: keyof WindowEventMap;
+      options?: AddEventListenerOptions;
+    }> = [
+      { type: "touchstart", options: { passive: true, capture: true } },
+      { type: "touchend", options: { passive: true, capture: true } },
+      { type: "pointerdown", options: { passive: true, capture: true } },
+      { type: "pointerup", options: { passive: true, capture: true } },
+      { type: "mousedown", options: { passive: true, capture: true } },
+      { type: "click", options: { passive: true, capture: true } },
+      { type: "wheel", options: { passive: true, capture: true } },
+      { type: "keydown", options: { capture: true } },
+    ];
+
+    for (const { type, options } of events) {
+      window.addEventListener(type, tryUnlock, options);
+    }
+
+    return () => {
+      for (const { type, options } of events) {
+        window.removeEventListener(type, tryUnlock, options);
+      }
+    };
+  }, [activeScene.audioSrc, hasInteracted, isMuted, isPlaying]);
 
   // Keyboard navigation between scenes
   useEffect(() => {
@@ -139,8 +190,37 @@ export function StoryInvite({ invite }: StoryInviteProps) {
   }, [activeIndex, activeVenue, scrollToScene]);
 
   function handleToggleAudio() {
+    const audio = audioRef.current;
+    const src = activeScene.audioSrc;
     setHasInteracted(true);
-    setIsMuted((prev) => !prev);
+
+    // If audio hasn't started yet and isn't muted, start playing on this click
+    if (!isPlaying && !isMuted && audio && src) {
+      if (audio.getAttribute("data-track-src") !== src) {
+        audio.src = src;
+        audio.setAttribute("data-track-src", src);
+        audio.load();
+      }
+      audio.muted = false;
+      audio
+        .play()
+        .then(() => setIsPlaying(true))
+        .catch(() => {});
+      return;
+    }
+
+    setIsMuted((prev) => {
+      const nextMuted = !prev;
+      if (audio && src) {
+        audio.muted = nextMuted;
+        if (!nextMuted) {
+          audio.play().catch(() => {});
+        } else {
+          audio.pause();
+        }
+      }
+      return nextMuted;
+    });
   }
 
   function handleSaveDates() {
@@ -157,8 +237,11 @@ export function StoryInvite({ invite }: StoryInviteProps) {
       {/* Hidden audio element for per-scene soundtrack */}
       <audio
         ref={audioRef}
+        src={activeScene.audioSrc}
+        data-track-src={activeScene.audioSrc}
         loop
-        preload="none"
+        preload="auto"
+        playsInline
         onPlay={() => setIsPlaying(true)}
         onPause={() => setIsPlaying(false)}
       />
