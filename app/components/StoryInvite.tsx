@@ -11,7 +11,6 @@ import {
   type EventDetails,
   type InviteVersion,
 } from "@/app/config/invites";
-import { downloadInviteIcs } from "@/app/lib/ics";
 import { RsvpCard } from "@/app/components/RsvpCard";
 import { VenueModal } from "@/app/components/VenueModal";
 import { CountdownScene } from "@/app/components/CountdownScene";
@@ -223,13 +222,6 @@ export function StoryInvite({ invite }: StoryInviteProps) {
     });
   }
 
-  function handleSaveDates() {
-    downloadInviteIcs(
-      invite.eventIds,
-      `Ruchi-Ritwik-${invite.slug}-wedding.ics`,
-    );
-  }
-
   const isAudioActive = !isMuted && isPlaying && Boolean(activeScene.audioSrc);
 
   return (
@@ -428,35 +420,10 @@ export function StoryInvite({ invite }: StoryInviteProps) {
 
                       {/* Screen-reader semantic details (visual text is inside the SVG) */}
                       {scene.kind === "cover" && (
-                        <>
-                          <h1 className="sr-only">
-                            The wedding of {COUPLE.bride} &amp; {COUPLE.groom} —{" "}
-                            {COUPLE.datesSummary}
-                          </h1>
-                          <div className="scene-cta-overlay scene-cta-cover">
-                            <button
-                              type="button"
-                              className="glass-pill"
-                              onClick={handleSaveDates}
-                            >
-                              <svg
-                                width="15"
-                                height="15"
-                                viewBox="0 0 24 24"
-                                fill="none"
-                                stroke="currentColor"
-                                strokeWidth="1.9"
-                                strokeLinecap="round"
-                                strokeLinejoin="round"
-                                aria-hidden="true"
-                              >
-                                <rect x="3" y="4" width="18" height="18" rx="2" />
-                                <path d="M16 2v4M8 2v4M3 10h18" />
-                              </svg>
-                              Save the dates
-                            </button>
-                          </div>
-                        </>
+                        <h1 className="sr-only">
+                          The wedding of {COUPLE.bride} &amp; {COUPLE.groom} —{" "}
+                          {COUPLE.datesSummary}
+                        </h1>
                       )}
 
                       {scene.kind === "families" && (
