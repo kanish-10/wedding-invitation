@@ -524,6 +524,15 @@ export function StoryInvite({ invite }: StoryInviteProps) {
                   <span className="music-wave-bar" />
                   <span className="music-wave-bar" />
                 </button>
+                {!isAudioActive && !isMuted && activeScene.audioSrc && (
+                  <button
+                    type="button"
+                    className="music-hint-pill"
+                    onClick={handleToggleAudio}
+                  >
+                    Tap for music
+                  </button>
+                )}
               </div>
 
               <button
