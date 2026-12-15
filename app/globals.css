@@ -1481,3 +1481,251 @@ body {
   line-height: 1.12;
   color: #fff8eb;
 }
+
+/* =========================================================
+   Initial Wax Seal Gate (Split-Curtain Opening)
+   ========================================================= */
+.seal-gate-dialog {
+  position: fixed;
+  inset: 0;
+  z-index: 70;
+  width: 100%;
+  height: 100dvh;
+  max-width: 100vw;
+  max-height: 100dvh;
+  margin: 0;
+  padding: 24px;
+  border: 0;
+  background: transparent;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  overscroll-behavior: contain;
+}
+
+.seal-gate-dialog::backdrop {
+  background: transparent;
+  overflow: hidden;
+  overscroll-behavior: contain;
+}
+
+.seal-curtain {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 50%;
+  background:
+    radial-gradient(circle at 50% 45%, #faf4e8 0%, #f4ebd8 65%, #ebdfc7 100%);
+  transition: transform 650ms cubic-bezier(0.77, 0, 0.175, 1);
+  will-change: transform;
+}
+
+.seal-curtain-left {
+  left: 0;
+  border-right: 1px solid rgba(166, 123, 40, 0.35);
+  box-shadow: inset -10px 0 24px rgba(59, 38, 33, 0.04);
+}
+
+.seal-curtain-right {
+  right: 0;
+  border-left: 1px solid rgba(166, 123, 40, 0.18);
+  box-shadow: inset 10px 0 24px rgba(59, 38, 33, 0.04);
+}
+
+.seal-gate-dialog.is-opening .seal-curtain-left {
+  transform: translateX(-100%);
+}
+
+.seal-gate-dialog.is-opening .seal-curtain-right {
+  transform: translateX(100%);
+}
+
+.seal-card {
+  position: relative;
+  z-index: 20;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 100%;
+  max-width: 340px;
+  border-radius: 24px;
+  border: 1px solid rgba(166, 123, 40, 0.45);
+  background: #faf5ec;
+  padding: 36px 28px;
+  box-shadow: 0 20px 50px rgba(59, 38, 33, 0.14);
+  transition:
+    opacity 320ms ease,
+    transform 320ms ease;
+}
+
+.seal-gate-dialog.is-opening .seal-card {
+  opacity: 0;
+  transform: scale(0.95);
+  pointer-events: none;
+}
+
+.seal-eyebrow {
+  margin: 0;
+  font-family: "TeX Gyre Termes", Georgia, serif;
+  font-size: 9.5px;
+  font-weight: 600;
+  letter-spacing: 0.22em;
+  color: #a67b28;
+  text-transform: uppercase;
+}
+
+.seal-emblem {
+  margin-top: 16px;
+  width: 70px;
+  height: 70px;
+  border-radius: 9999px;
+  border: 1px solid rgba(166, 123, 40, 0.42);
+  background: radial-gradient(circle, #fdfaf3 0%, #f7efe0 100%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.seal-names {
+  margin: 18px 0 0;
+  font-family: "Alex Brush", cursive;
+  font-size: 46px;
+  font-weight: 400;
+  line-height: 1.05;
+  color: #6e1b26;
+}
+
+.seal-amp {
+  font-size: 0.68em;
+  color: #a67b28;
+  margin: 0 2px;
+}
+
+.seal-divider {
+  margin-top: 14px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  width: 150px;
+}
+
+.seal-divider-line {
+  flex: 1;
+  height: 1px;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(166, 123, 40, 0.55),
+    transparent
+  );
+}
+
+.seal-divider-dot {
+  width: 2.5px;
+  height: 2.5px;
+  border-radius: 9999px;
+  background: rgba(166, 123, 40, 0.7);
+}
+
+.seal-divider-diamond {
+  width: 5px;
+  height: 5px;
+  border: 1px solid rgba(166, 123, 40, 0.8);
+  transform: rotate(45deg);
+}
+
+.seal-subtitle {
+  margin: 12px 0 0;
+  font-family: "Cormorant Garamond", Georgia, serif;
+  font-size: 16px;
+  font-style: italic;
+  line-height: 1.45;
+  color: #6e5950;
+}
+
+.seal-wax-btn {
+  position: relative;
+  margin-top: 24px;
+  width: 96px;
+  height: 96px;
+  padding: 0;
+  border: 0;
+  border-radius: 9999px;
+  background: transparent;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: transform 220ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.seal-wax-btn:hover {
+  transform: scale(1.06);
+}
+
+.seal-wax-btn:active {
+  transform: scale(0.96);
+}
+
+.seal-wax-btn:focus-visible {
+  outline: 2px solid #a67b28;
+  outline-offset: 4px;
+}
+
+.seal-wax-disc {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  border-radius: 9999px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background:
+    radial-gradient(circle at 35% 30%, #8a2634 0%, #6e1b26 58%, #4b1018 100%);
+  box-shadow:
+    0 12px 28px rgba(59, 20, 26, 0.32),
+    0 2px 6px rgba(166, 123, 40, 0.28),
+    inset 0 2px 4px rgba(255, 224, 178, 0.25),
+    inset 0 -4px 8px rgba(32, 6, 10, 0.45);
+  border: 1.5px solid rgba(196, 154, 78, 0.72);
+}
+
+.seal-wax-ring {
+  position: absolute;
+  inset: 7px;
+  border-radius: 9999px;
+  border: 1px solid rgba(212, 175, 106, 0.55);
+  pointer-events: none;
+}
+
+.seal-wax-monogram {
+  font-family: "TeX Gyre Termes", Georgia, serif;
+  font-size: 18px;
+  font-weight: 400;
+  letter-spacing: 0.14em;
+  color: #f3e2c3;
+  text-shadow: 0 1px 2px rgba(28, 6, 9, 0.5);
+  padding-left: 0.14em;
+}
+
+.seal-hint {
+  margin: 16px 0 0;
+  font-family: "TeX Gyre Termes", Georgia, serif;
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.26em;
+  color: #6e1b26;
+  text-transform: uppercase;
+  padding-left: 0.26em;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .seal-curtain,
+  .seal-card,
+  .seal-wax-btn {
+    transition: none;
+  }
+}

@@ -14,6 +14,7 @@ import {
 import { RsvpCard } from "@/app/components/RsvpCard";
 import { VenueModal } from "@/app/components/VenueModal";
 import { CountdownScene } from "@/app/components/CountdownScene";
+import { SealGate } from "@/app/components/SealGate";
 
 interface StoryInviteProps {
   invite: InviteVersion;
@@ -224,8 +225,27 @@ export function StoryInvite({ invite }: StoryInviteProps) {
 
   const isAudioActive = !isMuted && isPlaying && Boolean(activeScene.audioSrc);
 
+  function handleSealOpen() {
+    setHasInteracted(true);
+    const audio = audioRef.current;
+    const src = activeScene.audioSrc;
+    if (!audio || !src || isMuted) return;
+
+    if (audio.getAttribute("data-track-src") !== src) {
+      audio.src = src;
+      audio.setAttribute("data-track-src", src);
+      audio.load();
+    }
+    audio.muted = false;
+    audio
+      .play()
+      .then(() => setIsPlaying(true))
+      .catch(() => {});
+  }
+
   return (
     <div className="invite-stage">
+      <SealGate inviteLabel={invite.label} onOpen={handleSealOpen} />
       {/* Hidden audio element for per-scene soundtrack */}
       <audio
         ref={audioRef}

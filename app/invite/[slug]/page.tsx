@@ -20,22 +20,22 @@ const SHARE_METADATA: Record<
   wedding: {
     title: `${COUPLE.displayTitle} — Wedding Invitation`,
     description:
-      "With the blessings of our families, we joyfully invite you to celebrate our wedding on 24 January 2027 in Mumbai.",
+      "With the blessings of our families, we joyfully invite you to celebrate our wedding on 3 January 2027 in Mumbai.",
   },
   celebrations: {
     title: `${COUPLE.displayTitle} — Wedding Invitation`,
     description:
-      "With the blessings of our families, we joyfully invite you to celebrate our Haldi, Sangeet & Wedding on 23–24 January 2027 in Mumbai.",
+      "With the blessings of our families, we joyfully invite you to celebrate our Haldi, Sangeet & Wedding on 1–3 January 2027 in Mumbai.",
   },
   all: {
     title: `${COUPLE.displayTitle} — Wedding Invitation`,
     description:
-      "With the blessings of our families, we joyfully invite you to celebrate with us from 23–27 January 2027 in Mumbai & Kolkata.",
+      "With the blessings of our families, we joyfully invite you to celebrate with us from 1–4 January 2027 in Mumbai.",
   },
   reception: {
     title: `${COUPLE.displayTitle} — Reception Invitation`,
     description:
-      "With the blessings of our families, we joyfully invite you to celebrate our Wedding Reception on 27 January 2027 in Kolkata.",
+      "With the blessings of our families, we joyfully invite you to celebrate our Wedding Reception on 4 January 2027 in Mumbai.",
   },
 };
 
@@ -60,8 +60,8 @@ export async function generateMetadata({
       images: [
         {
           url: "/og-cover.jpg",
-          width: 675,
-          height: 1200,
+          width: 576,
+          height: 1024,
           alt: COUPLE.displayTitle,
         },
       ],

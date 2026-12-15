@@ -12,7 +12,7 @@ export default function HomePage() {
           {COUPLE.displayTitle}
         </h1>
         <p className="mt-1 text-sm text-[#f8eedc]/70">
-          {COUPLE.datesSummary} · Mumbai &amp; Kolkata
+          {COUPLE.datesSummary} · Mumbai
         </p>
 
         <div className="mt-6 grid gap-3">

@@ -4,24 +4,24 @@ import { useState } from "react";
 
 const COUPLE_PHOTOS = [
   {
-    src: "/photos/couple-1.jpg",
-    alt: "Ruchi and Ritwik by the water at golden hour",
+    src: "/photos/couple-1.webp",
+    alt: "Raj and Simran by the water at golden hour",
   },
   {
-    src: "/photos/couple-2.jpg",
-    alt: "Ruchi and Ritwik seated together in the sunlit meadow",
+    src: "/photos/couple-2.webp",
+    alt: "Raj and Simran seated together in the sunlit meadow",
   },
   {
-    src: "/photos/couple-3.jpg",
-    alt: "Ruchi and Ritwik walking hand in hand at sunset",
+    src: "/photos/couple-3.webp",
+    alt: "Raj and Simran walking hand in hand at sunset",
   },
   {
-    src: "/photos/couple-4.jpg",
-    alt: "Ruchi and Ritwik laughing together in the field",
+    src: "/photos/couple-4.webp",
+    alt: "Raj and Simran laughing together in the courtyard",
   },
   {
-    src: "/photos/couple-5.jpg",
-    alt: "Ruchi and Ritwik walking hand in hand by the lake",
+    src: "/photos/couple-5.webp",
+    alt: "Raj and Simran walking hand in hand by the lake",
   },
 ];
 
@@ -35,7 +35,7 @@ export function CountdownScene({ isActive }: { isActive: boolean }) {
 
       {/* Editorial Heading */}
       <header className="moments-header">
-        <p className="moments-eyebrow">RUCHI &amp; RITWIK</p>
+        <p className="moments-eyebrow">RAJ &amp; SIMRAN</p>
         <h2 className="moments-title">
           A few of our <em>favorite moments</em>
         </h2>
@@ -103,7 +103,7 @@ export function CountdownScene({ isActive }: { isActive: boolean }) {
 
         <div className="parchment-strip">
           <p className="parchment-salutation">With love,</p>
-          <p className="parchment-names">Ruchi &amp; Ritwik</p>
+          <p className="parchment-names">Raj &amp; Simran</p>
         </div>
       </div>
     </div>

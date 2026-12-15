@@ -1,9 +1,9 @@
 import type { Metadata, Viewport } from "next";
 import "./globals.css";
 
-const SHARE_TITLE = "Ruchi & Ritwik — Wedding Invitation";
+const SHARE_TITLE = "Raj & Simran — Wedding Invitation";
 const SHARE_DESCRIPTION =
-  "With the blessings of our families, we joyfully invite you to celebrate the wedding of Ruchi & Ritwik · 23–27 January 2027 · Mumbai & Kolkata.";
+  "With the blessings of our families, we joyfully invite you to celebrate the wedding of Raj & Simran · 1–4 January 2027 · Mumbai.";
 
 export const metadata: Metadata = {
   title: SHARE_TITLE,
@@ -15,9 +15,9 @@ export const metadata: Metadata = {
     images: [
       {
         url: "/og-cover.jpg",
-        width: 675,
-        height: 1200,
-        alt: "Ruchi & Ritwik",
+        width: 576,
+        height: 1024,
+        alt: "Raj & Simran",
       },
     ],
   },
